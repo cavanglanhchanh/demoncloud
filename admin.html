@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang quản trị Portfolio – Bùi Uyển Thu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #8b5cf6;
+      --purple-light: #7c3aed;
+      --pink: #ec4899;
+      --dark-bg: #f8f7ff;
+      --card-bg: #ffffff;
+      --text-main: #1a1033;
+      --text-muted: #6b7280;
+      --border: #e8e4f3;
+      --radius: 12px;
+      --transition: all 0.25s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--dark-bg);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-back {
+      padding: 10px 20px;
+      background: #ffffff;
+      border: 1.5px solid var(--purple);
+      color: var(--purple-light);
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back:hover {
+      background: rgba(139,92,246,0.08);
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(139,92,246,0.04);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--purple-light);
+      border-left: 4px solid var(--pink);
+      padding-left: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    textarea {
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fafafc;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* File inputs & Preview styling */
+    .file-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .file-preview {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      object-fit: cover;
+      background: #f1f0fb;
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .btn-file {
+      padding: 10px 20px;
+      border: 1.5px dashed var(--purple);
+      background: rgba(139,92,246,0.03);
+      color: var(--purple-light);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-file:hover {
+      background: rgba(139,92,246,0.08);
+    }
+
+    .file-input-wrapper input[type="file"] {
+      font-size: 100px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-name-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: 10px;
+    }
+
+    /* Skill sliders */
+    .skill-input-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--purple);
+    }
+
+    .skill-val {
+      font-weight: 700;
+      color: var(--purple);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* Action buttons */
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-top: 32px;
+      border-top: 1.5px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .btn-submit {
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: white;
+      font-weight: 700;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      box-shadow: 0 8px 24px rgba(139,92,246,0.25);
+      transition: var(--transition);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(139,92,246,0.35);
+    }
+
+    .btn-reset {
+      padding: 14px 24px;
+      background: #f1f0fb;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-radius: 30px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .btn-reset:hover {
+      background: #ede9fe;
+      color: var(--purple-light);
+    }
+
+    .success-banner {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-width { grid-column: span 1; }
+    }
+
+    /* Lock screen styling */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--dark-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+    .lock-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(139,92,246,0.08);
+      text-align: center;
+    }
+    .lock-logo {
+      font-size: 32px;
+      margin-bottom: 24px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    .lock-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    .lock-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 16px;
+      font-family: inherit;
+      transition: var(--transition);
+      background: #fafafc;
+    }
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--purple);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.1);
+    }
+    .btn-unlock {
+      width: 100%;
+      padding: 14px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: white;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(139,92,246,0.2);
+      transition: var(--transition);
+    }
+    .btn-unlock:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(139,92,246,0.3);
+    }
+    .lock-error {
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOCK SCREEN FOR PASSWORD AUTH -->
+  <div class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <span class="lock-logo">🔒</span>
+      <div class="lock-title">Yêu cầu Mật Khẩu</div>
+      <div class="lock-subtitle">Nhập mật khẩu để truy cập trang quản trị</div>
+      <form id="lock-form" onsubmit="event.preventDefault(); checkPassword();">
+        <input type="password" id="lock-password" class="lock-input" placeholder="Nhập mật khẩu của bạn..." autofocus />
+        <button type="submit" class="btn-unlock">Xác nhận</button>
+      </form>
+      <div class="lock-error" id="lock-error">Mật khẩu không chính xác. Vui lòng thử lại!</div>
+    </div>
+  </div>
+
+  <div class="container" id="admin-container" style="display: none;">
+    <header>
+      <div>
+        <h1>Quản lý Thông tin Portfolio</h1>
+        <p style="font-size: 13px; color: var(--text-muted);">Tùy chỉnh thông tin cá nhân, avatar, kỹ năng và tệp CV</p>
+      </div>
+      <a href="index.html" class="btn-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Trang Chủ
+      </a>
+    </header>
+
+    <div class="success-banner" id="success-banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span>Lưu cấu hình thành công! Hãy tải lại trang chủ để cập nhật giao diện mới.</span>
+    </div>
+
+    <form id="admin-form">
+
+      <!-- SECTION 1: CÁ NHÂN -->
+      <div class="card">
+        <div class="card-title">Thông Tin Cá Nhân & Liên Hệ</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">Họ và đệm</label>
+            <input type="text" id="firstName" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Tên</label>
+            <input type="text" id="lastName" required />
+          </div>
+          <div class="form-group">
+            <label for="position">Vị trí ứng tuyển</label>
+            <input type="text" id="position" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input type="text" id="phone" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Địa chỉ Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="address">Địa chỉ cư trú</label>
+            <input type="text" id="address" required />
+          </div>
+          
+          <!-- Avatar Customization -->
+          <div class="form-group full-width">
+            <label>Ảnh đại diện (Avatar)</label>
+            <div class="file-upload-row">
+              <img id="avatar-preview" class="file-preview" src="avatar.png" alt="Avatar preview" />
+              <div class="file-input-wrapper">
+                <span class="btn-file">Chọn ảnh mới</span>
+                <input type="file" id="avatar-upload" accept="image/*" />
+              </div>
+              <span class="file-name-label" id="avatar-file-name">Chưa chọn ảnh mới</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: GIỚI THIỆU -->
+      <div class="card">
+        <div class="card-title">Giới Thiệu Bản Thân</div>
+        <div class="form-group">
+          <label for="about1">Đoạn giới thiệu 1 (Kinh nghiệm & Kỹ năng nền tảng)</label>
+          <textarea id="about1" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="about2">Đoạn giới thiệu 2 (Đánh giá cá nhân & Ý chí học hỏi)</label>
+          <textarea id="about2" required></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 3: HỌC VẤN -->
+      <div class="card">
+        <div class="card-title">Học Vấn & Quá Trình Đào Tạo</div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="eduSchool">Tên trường & Niên khóa</label>
+            <input type="text" id="eduSchool" required />
+          </div>
+          <div class="form-group">
+            <label for="eduLevel">Học vị / Cấp học</label>
+            <input type="text" id="eduLevel" required />
+          </div>
+          <div class="form-group">
+            <label for="eduGrade">Xếp loại học lực</label>
+            <input type="text" id="eduGrade" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="eduAch1">Thành tích 1</label>
+            <input type="text" id="eduAch1" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="eduAch2">Thành tích 2</label>
+            <input type="text" id="eduAch2" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="eduAch3">Thành tích 3 (Giải thưởng / Đóng góp nổi bật)</label>
+            <input type="text" id="eduAch3" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: KỸ NĂNG -->
+      <div class="card">
+        <div class="card-title">Lĩnh Vực Chuyên Môn & Kỹ Năng (%)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="skillOffice">Tin học văn phòng (Word, Excel...)</label>
+            <div class="skill-input-row">
+              <input type="range" id="skillOffice" min="0" max="100" />
+              <span class="skill-val" id="valOffice">90%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="skillDocs">Soạn thảo & Nhập liệu</label>
+            <div class="skill-input-row">
+              <input type="range" id="skillDocs" min="0" max="100" />
+              <span class="skill-val" id="valDocs">85%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="skillManage">Quản lý hồ sơ & Sắp xếp tài liệu</label>
+            <div class="skill-input-row">
+              <input type="range" id="skillManage" min="0" max="100" />
+              <span class="skill-val" id="valManage">80%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="skillAdmin">Hỗ trợ hành chính văn phòng</label>
+            <div class="skill-input-row">
+              <input type="range" id="skillAdmin" min="0" max="100" />
+              <span class="skill-val" id="valAdmin">75%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="skillComm">Giao tiếp & Hướng dẫn</label>
+            <div class="skill-input-row">
+              <input type="range" id="skillComm" min="0" max="100" />
+              <span class="skill-val" id="valComm">88%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="skillTime">Quản lý thời gian & Trách nhiệm</label>
+            <div class="skill-input-row">
+              <input type="range" id="skillTime" min="0" max="100" />
+              <span class="skill-val" id="valTime">85%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: FILE CV -->
+      <div class="card">
+        <div class="card-title">Tải lên tệp CV</div>
+        <div class="form-group">
+          <label>File CV tải xuống khi ứng tuyển (Định dạng PDF, DOCX hoặc hình ảnh)</label>
+          <div class="file-upload-row">
+            <div class="file-input-wrapper">
+              <span class="btn-file" style="border-color: var(--pink); color: var(--pink);">Tải lên file CV mới</span>
+              <input type="file" id="cv-upload" accept=".pdf,.doc,.docx,image/*" />
+            </div>
+            <span class="file-name-label" id="cv-file-name">Chưa tải lên file CV nào</span>
+          </div>
+          <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+            Lưu ý: Tệp tin của bạn sẽ được nén và lưu trực tiếp trong trình duyệt web, đảm bảo bảo mật và chạy hoàn toàn offline.
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTTOM ACTIONS -->
+      <div class="actions-bar">
+        <button type="button" class="btn-reset" id="btn-reset">Đặt lại mặc định</button>
+        <button type="submit" class="btn-submit">Lưu thay đổi</button>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    // Load existing data from localStorage or set defaults
+    const defaultData = {
+      fullName: "Bùi Uyển Thu",
+      firstName: "Bùi",
+      lastName: "Uyển Thu",
+      position: "Trợ Lý Nhân Viên Văn Phòng",
+      address: "Phường Tân Khánh, TP HCM",
+      phone: "+84 342 375 294",
+      email: "buiuyenthu08@gmail.com",
+      about1: "Bùi Uyển Thu có khả năng sử dụng thành thạo máy tính cùng các phần mềm văn phòng cơ bản. Thông qua kinh nghiệm dạy thêm, bạn đã rèn luyện được các kỹ năng quan trọng như giao tiếp, quản lý thời gian, làm việc có trách nhiệm và hỗ trợ người khác một cách hiệu quả.",
+      about2: "Bạn cũng tự đánh giá mình là một người cẩn thận, luôn chủ động học hỏi và nỗ lực hết mình để hoàn thành tốt các công việc được giao.",
+      cvUrl: "",
+      cvFileName: "CV_BuiUyenThu.pdf",
+      avatarUrl: "avatar.png",
+      education: [
+        {
+          school: "THPT Tân Phước Khánh (Niên khóa 2023-2026)",
+          level: "Trung học Phổ thông",
+          grade: "Giỏi",
+          ach1: "Hoàn thành chương trình giáo dục phổ thông với nền tảng kiến thức tốt về Tin học và kỹ năng văn phòng",
+          ach2: "Tích cực tham gia các hoạt động học tập, rèn luyện kỹ năng mềm",
+          ach3: "Đạt giải học sinh giỏi môn Vật Lí"
+        }
+      ],
+      skills: {
+        officePct: 90,
+        docsPct: 85,
+        managePct: 80,
+        adminPct: 75,
+        commPct: 88,
+        timePct: 85
+      }
+    };
+
+    let pData = JSON.parse(localStorage.getItem('portfolioData')) || defaultData;
+    let uploadedAvatarBase64 = pData.avatarUrl;
+    let uploadedCvBase64 = pData.cvUrl;
+    let uploadedCvFileName = pData.cvFileName;
+
+    // Fill form elements
+    function populateForm(data) {
+      document.getElementById('firstName').value = data.firstName || '';
+      document.getElementById('lastName').value = data.lastName || '';
+      document.getElementById('position').value = data.position || '';
+      document.getElementById('phone').value = data.phone || '';
+      document.getElementById('email').value = data.email || '';
+      document.getElementById('address').value = data.address || '';
+      document.getElementById('about1').value = data.about1 || '';
+      document.getElementById('about2').value = data.about2 || '';
+      
+      if (data.education && data.education[0]) {
+        const edu = data.education[0];
+        document.getElementById('eduSchool').value = edu.school || '';
+        document.getElementById('eduLevel').value = edu.level || '';
+        document.getElementById('eduGrade').value = edu.grade || '';
+        document.getElementById('eduAch1').value = edu.ach1 || '';
+        document.getElementById('eduAch2').value = edu.ach2 || '';
+        document.getElementById('eduAch3').value = edu.ach3 || '';
+      }
+
+      if (data.skills) {
+        document.getElementById('skillOffice').value = data.skills.officePct || 90;
+        document.getElementById('skillDocs').value = data.skills.docsPct || 85;
+        document.getElementById('skillManage').value = data.skills.managePct || 80;
+        document.getElementById('skillAdmin').value = data.skills.adminPct || 75;
+        document.getElementById('skillComm').value = data.skills.commPct || 88;
+        document.getElementById('skillTime').value = data.skills.timePct || 85;
+        updateSliderLabels();
+      }
+
+      if (data.avatarUrl) {
+        document.getElementById('avatar-preview').src = data.avatarUrl;
+      }
+      
+      if (data.cvUrl) {
+        document.getElementById('cv-file-name').textContent = data.cvFileName || 'CV_BuiUyenThu.pdf';
+      } else {
+        document.getElementById('cv-file-name').textContent = 'Chưa tải lên file CV nào';
+      }
+    }
+
+    // Helper to update range labels
+    function updateSliderLabels() {
+      document.getElementById('valOffice').textContent = document.getElementById('skillOffice').value + '%';
+      document.getElementById('valDocs').textContent = document.getElementById('skillDocs').value + '%';
+      document.getElementById('valManage').textContent = document.getElementById('skillManage').value + '%';
+      document.getElementById('valAdmin').textContent = document.getElementById('skillAdmin').value + '%';
+      document.getElementById('valComm').textContent = document.getElementById('skillComm').value + '%';
+      document.getElementById('valTime').textContent = document.getElementById('skillTime').value + '%';
+    }
+
+    // Add listeners to range inputs
+    const ranges = ['skillOffice', 'skillDocs', 'skillManage', 'skillAdmin', 'skillComm', 'skillTime'];
+    ranges.forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSliderLabels);
+    });
+
+    // Handle Image file uploading (Avatar)
+    document.getElementById('avatar-upload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        document.getElementById('avatar-file-name').textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          uploadedAvatarBase64 = event.target.result;
+          document.getElementById('avatar-preview').src = uploadedAvatarBase64;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Handle CV file uploading
+    document.getElementById('cv-upload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        uploadedCvFileName = file.name;
+        document.getElementById('cv-file-name').textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          uploadedCvBase64 = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Handle Form submission
+    document.getElementById('admin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const updatedData = {
+        fullName: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        position: document.getElementById('position').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        address: document.getElementById('address').value,
+        about1: document.getElementById('about1').value,
+        about2: document.getElementById('about2').value,
+        avatarUrl: uploadedAvatarBase64,
+        cvUrl: uploadedCvBase64,
+        cvFileName: uploadedCvFileName,
+        education: [
+          {
+            school: document.getElementById('eduSchool').value,
+            level: document.getElementById('eduLevel').value,
+            grade: document.getElementById('eduGrade').value,
+            ach1: document.getElementById('eduAch1').value,
+            ach2: document.getElementById('eduAch2').value,
+            ach3: document.getElementById('eduAch3').value
+          }
+        ],
+        skills: {
+          officePct: parseInt(document.getElementById('skillOffice').value),
+          docsPct: parseInt(document.getElementById('skillDocs').value),
+          managePct: parseInt(document.getElementById('skillManage').value),
+          adminPct: parseInt(document.getElementById('skillAdmin').value),
+          commPct: parseInt(document.getElementById('skillComm').value),
+          timePct: parseInt(document.getElementById('skillTime').value)
+        }
+      };
+
+      localStorage.setItem('portfolioData', JSON.stringify(updatedData));
+      
+      const banner = document.getElementById('success-banner');
+      banner.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      setTimeout(() => {
+        banner.style.display = 'none';
+      }, 5000);
+    });
+
+    // Handle Reset
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      if (confirm('Bạn có chắc chắn muốn đặt lại tất cả các thay đổi về mặc định ban đầu không?')) {
+        localStorage.setItem('portfolioData', JSON.stringify(defaultData));
+        pData = defaultData;
+        uploadedAvatarBase64 = defaultData.avatarUrl;
+        uploadedCvBase64 = defaultData.cvUrl;
+        uploadedCvFileName = defaultData.cvFileName;
+        populateForm(defaultData);
+        alert('Đã đặt lại về dữ liệu mẫu mặc định!');
+      }
+    });
+
+    // Password Authentication Lock
+    function checkPassword() {
+      const passwordInput = document.getElementById('lock-password');
+      const errorDiv = document.getElementById('lock-error');
+      
+      if (passwordInput.value === 'uyenthu08') {
+        sessionStorage.setItem('authenticated', 'true');
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('admin-container').style.display = 'block';
+        populateForm(pData);
+      } else {
+        errorDiv.style.display = 'block';
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    // Auto-login check on page load
+    if (sessionStorage.getItem('authenticated') === 'true') {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('admin-container').style.display = 'block';
+      populateForm(pData);
+    }
+  </script>
+</body>
+</html>
